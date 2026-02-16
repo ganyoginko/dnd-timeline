@@ -43,10 +43,12 @@ export default function useItem(props: UseItemProps) {
 	const {
 		range,
 		overlayed,
+		snapResizePreview,
 		onResizeEnd,
 		onResizeMove,
 		onResizeStart,
 		direction,
+		rangeGridSize,
 		resizeHandleWidth: contextResizeHandleWidth,
 		valueToPixels,
 		getSpanFromDragEvent,
@@ -121,7 +123,31 @@ export default function useItem(props: UseItemProps) {
 			dragDeltaXRef.current =
 				(event.clientX - dragStartX.current) * (direction === "rtl" ? -1 : 1);
 
-			if (dragDirection === "start") {
+			const resizeMoveEvent: ResizeMoveEvent = {
+				activatorEvent: event,
+				delta: {
+					x: dragDeltaXRef.current,
+				},
+				direction: dragDirection,
+				active: {
+					id: props.id,
+					data: dataRef,
+				},
+			};
+
+			// Derive the resized span from the current pointer delta
+			const snappedSpan = dataRef.current.getSpanFromResizeEvent?.(resizeMoveEvent);
+
+			if (snapResizePreview && rangeGridSize && snappedSpan) {
+				const snappedSideDelta = valueToPixels(snappedSpan.start - range.start);
+				const snappedWidth = Math.max(
+					0,
+					valueToPixels(snappedSpan.end - snappedSpan.start),
+				);
+
+				draggableProps.node.current.style[sideStart] = `${snappedSideDelta}px`;
+				draggableProps.node.current.style.width = `${snappedWidth}px`;
+			} else if (dragDirection === "start") {
 				const newSideDelta = deltaXStart + dragDeltaXRef.current;
 				const newWidth = width + deltaXStart - newSideDelta;
 
@@ -134,17 +160,7 @@ export default function useItem(props: UseItemProps) {
 				draggableProps.node.current.style.width = `${newWidth}px`;
 			}
 
-			onResizeMoveCallback({
-				activatorEvent: event,
-				delta: {
-					x: dragDeltaXRef.current,
-				},
-				direction: dragDirection,
-				active: {
-					id: props.id,
-					data: dataRef,
-				},
-			});
+			onResizeMoveCallback(resizeMoveEvent);
 		};
 
 		window.addEventListener("pointermove", pointermoveHandler);
@@ -159,6 +175,10 @@ export default function useItem(props: UseItemProps) {
 		props.id,
 		dragDirection,
 		direction,
+		range.start,
+		rangeGridSize,
+		snapResizePreview,
+		valueToPixels,
 		draggableProps.node,
 		onResizeMoveCallback,
 	]);

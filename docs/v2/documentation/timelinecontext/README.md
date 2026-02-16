@@ -94,6 +94,7 @@ You can learn how to render rows here:
 interface TimelineContextProps {
     range: Range // { start: number, end: number }
     overlayed?: boolean
+    snapResizePreview?: boolean
     onResizeEnd: OnResizeEnd
     onResizeMove?: OnResizeMove
     onResizeStart?: OnResizeStart
@@ -230,6 +231,14 @@ overlayed?: boolean = false
 ```
 
 This prop enabled/disabled rendering of items when dragging. If using `dnd-kit`'s [DragOverlay](https://docs.dndkit.com/api-documentation/draggable/drag-overlay), this should be set to `true`.
+
+#### `snapResizePreview?`
+
+```tsx
+snapResizePreview?: boolean = false
+```
+
+When enabled, item resizing previews are snapped to the current `rangeGridSizeDefinition` while the pointer is moving.
 
 #### `rangeGridSizeDefinition?`
 

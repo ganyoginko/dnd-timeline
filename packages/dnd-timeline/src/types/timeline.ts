@@ -42,6 +42,7 @@ export interface TimelineBag {
 	style: CSSProperties;
 	range: Range;
 	overlayed: boolean;
+	snapResizePreview: boolean;
 	onResizeEnd: OnResizeEnd;
 	onResizeMove?: OnResizeMove;
 	onResizeStart?: OnResizeStart;
@@ -81,6 +82,7 @@ export interface GridSizeDefinition {
 export interface UseTimelineProps {
 	range: Range;
 	overlayed?: boolean;
+	snapResizePreview?: boolean;
 	onResizeEnd: OnResizeEnd;
 	resizeHandleWidth?: number;
 	onResizeMove?: OnResizeMove;

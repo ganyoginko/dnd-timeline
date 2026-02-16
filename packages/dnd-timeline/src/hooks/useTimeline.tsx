@@ -37,6 +37,7 @@ export default function useTimeline({
 	onResizeStart,
 	onRangeChanged,
 	overlayed = false,
+	snapResizePreview = false,
 	rangeGridSizeDefinition,
 	usePanStrategy = useWheelStrategy,
 	resizeHandleWidth = DEFAULT_RESIZE_HANDLE_WIDTH,
@@ -303,6 +304,7 @@ export default function useTimeline({
 			style,
 			range,
 			overlayed,
+			snapResizePreview,
 			onPanEnd,
 			onResizeEnd: handleResizeEnd,
 			onResizeMove: handleResizeMove,
@@ -326,6 +328,7 @@ export default function useTimeline({
 		[
 			range,
 			overlayed,
+			snapResizePreview,
 			onPanEnd,
 			handleResizeEnd,
 			handleResizeMove,
